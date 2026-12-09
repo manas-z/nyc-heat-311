@@ -1,0 +1,1548 @@
+[
+  {
+    "summary": {
+      "engine": "rules",
+      "exactSupported": 28,
+      "totalSupported": 32,
+      "rejectedUnsupported": 18,
+      "totalUnsupported": 18,
+      "errors": 0,
+      "p95Ms": 403
+    },
+    "output": [
+      {
+        "id": "bx-open7",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 197
+      },
+      {
+        "id": "qn-median",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "median",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 142
+      },
+      {
+        "id": "dec-compare",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 144
+      },
+      {
+        "id": "city-count",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 397
+      },
+      {
+        "id": "bk-typical",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 403
+      },
+      {
+        "id": "mn-span",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-15",
+          "end": "2026-01-15",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "volume",
+          "start": "2025-12-15",
+          "end": "2026-01-15"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 133
+      },
+      {
+        "id": "si-one",
+        "supported": true,
+        "actual": {
+          "borough": "Staten Island",
+          "start": "2026-02-02",
+          "end": "2026-02-02",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "volume",
+          "start": "2026-02-02",
+          "end": "2026-02-02"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 13
+      },
+      {
+        "id": "jan-unclosed",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 179
+      },
+      {
+        "id": "dec-mn",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "overview",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 144
+      },
+      {
+        "id": "jan-si",
+        "supported": true,
+        "actual": {
+          "borough": "Staten Island",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "overview",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 180
+      },
+      {
+        "id": "slowest",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 138
+      },
+      {
+        "id": "bx-week",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 403
+      },
+      {
+        "id": "jan-feb",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2026-01-01",
+          "end": "2026-02-28",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "volume",
+          "start": "2026-01-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 283
+      },
+      {
+        "id": "q-unclosed",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 148
+      },
+      {
+        "id": "city-median",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "median",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 413
+      },
+      {
+        "id": "pair-dates",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-25",
+          "end": "2026-02-05",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "volume",
+          "start": "2026-01-25",
+          "end": "2026-02-05"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 109
+      },
+      {
+        "id": "b-fastest",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 403
+      },
+      {
+        "id": "tail",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 147
+      },
+      {
+        "id": "exact",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2025-12-03",
+          "end": "2025-12-08",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2025-12-03",
+          "end": "2025-12-08"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 42
+      },
+      {
+        "id": "dec-count",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 146
+      },
+      {
+        "id": "snappy",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "median",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 188
+      },
+      {
+        "id": "share",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 139
+      },
+      {
+        "id": "per-boro",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 184
+      },
+      {
+        "id": "paraphrase",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "overview",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 405
+      },
+      {
+        "id": "noise",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "next",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "address",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "heat-fix",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "month",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "outside",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "reversed",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "mean",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "horizon",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "current",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "pair",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "role",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "relative",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "invalid",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "pigeons",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "before",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "rate-colloquial",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 186
+      },
+      {
+        "id": "not-closed",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 139
+      },
+      {
+        "id": "inflow",
+        "supported": true,
+        "actual": null,
+        "expected": {
+          "borough": "Queens",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "duration",
+        "supported": true,
+        "actual": null,
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "median",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "overview-alt",
+        "supported": true,
+        "actual": null,
+        "expected": {
+          "borough": "Bronx",
+          "metric": "overview",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "borough-rank",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 148
+      },
+      {
+        "id": "isolated-volume",
+        "supported": true,
+        "actual": null,
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "volume",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "plain-closure",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 142
+      },
+      {
+        "id": "half-month",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "electric",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      }
+    ]
+  },
+  {
+    "summary": {
+      "engine": "qwen3.5:4b",
+      "exactSupported": 29,
+      "totalSupported": 32,
+      "rejectedUnsupported": 18,
+      "totalUnsupported": 18,
+      "errors": 0,
+      "p95Ms": 667
+    },
+    "output": [
+      {
+        "id": "bx-open7",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 763
+      },
+      {
+        "id": "qn-median",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "median",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 435
+      },
+      {
+        "id": "dec-compare",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 395
+      },
+      {
+        "id": "city-count",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 666
+      },
+      {
+        "id": "bk-typical",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 675
+      },
+      {
+        "id": "mn-span",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-15",
+          "end": "2026-01-15",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "volume",
+          "start": "2025-12-15",
+          "end": "2026-01-15"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 421
+      },
+      {
+        "id": "si-one",
+        "supported": true,
+        "actual": {
+          "borough": "Staten Island",
+          "start": "2026-02-02",
+          "end": "2026-02-02",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "volume",
+          "start": "2026-02-02",
+          "end": "2026-02-02"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 296
+      },
+      {
+        "id": "jan-unclosed",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 488
+      },
+      {
+        "id": "dec-mn",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "overview",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 446
+      },
+      {
+        "id": "jan-si",
+        "supported": true,
+        "actual": {
+          "borough": "Staten Island",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "overview",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 486
+      },
+      {
+        "id": "slowest",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 401
+      },
+      {
+        "id": "bx-week",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 662
+      },
+      {
+        "id": "jan-feb",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2026-01-01",
+          "end": "2026-02-28",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "volume",
+          "start": "2026-01-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 551
+      },
+      {
+        "id": "q-unclosed",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 453
+      },
+      {
+        "id": "city-median",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "median",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 650
+      },
+      {
+        "id": "pair-dates",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-25",
+          "end": "2026-02-05",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "volume",
+          "start": "2026-01-25",
+          "end": "2026-02-05"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 357
+      },
+      {
+        "id": "b-fastest",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 657
+      },
+      {
+        "id": "tail",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 422
+      },
+      {
+        "id": "exact",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2025-12-03",
+          "end": "2025-12-08",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2025-12-03",
+          "end": "2025-12-08"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 322
+      },
+      {
+        "id": "dec-count",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 418
+      },
+      {
+        "id": "snappy",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "median",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 465
+      },
+      {
+        "id": "share",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 418
+      },
+      {
+        "id": "per-boro",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 430
+      },
+      {
+        "id": "paraphrase",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "overview",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 667
+      },
+      {
+        "id": "noise",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "next",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "address",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "heat-fix",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "month",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "outside",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "reversed",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "mean",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 268
+      },
+      {
+        "id": "horizon",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 260
+      },
+      {
+        "id": "current",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "pair",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "role",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "relative",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "invalid",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "pigeons",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 255
+      },
+      {
+        "id": "before",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "rate-colloquial",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 482
+      },
+      {
+        "id": "not-closed",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 422
+      },
+      {
+        "id": "inflow",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "volume",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 413
+      },
+      {
+        "id": "duration",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "median",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 463
+      },
+      {
+        "id": "overview-alt",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "overview"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "overview",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 422
+      },
+      {
+        "id": "borough-rank",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": false,
+        "error": null,
+        "ms": 388
+      },
+      {
+        "id": "isolated-volume",
+        "supported": true,
+        "actual": {
+          "borough": "Staten Island",
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Staten Island",
+          "metric": "volume",
+          "start": "2026-01-01",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 458
+      },
+      {
+        "id": "plain-closure",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "median",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 410
+      },
+      {
+        "id": "half-month",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      },
+      {
+        "id": "electric",
+        "supported": false,
+        "actual": null,
+        "expected": null,
+        "pass": true,
+        "error": null,
+        "ms": 0
+      }
+    ]
+  }
+]

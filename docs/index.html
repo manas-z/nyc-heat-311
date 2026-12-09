@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore how long NYC 311 heat and hot water complaints stayed open in winter 2025–26.">
+  <title>NYC Heat 311 | How long do complaints stay open?</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./"><span class="brand-box" aria-hidden="true">311</span> NYC Heat Explorer</a>
+    <nav aria-label="Main navigation"><a href="#results">Results</a><a href="#method">Methodology</a><a href="https://github.com/manas-z/nyc-heat-311">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow"><span class="dot"></span> NYC OPEN DATA · WINTER 2025–26</p>
+      <h1>How long do heat complaints<br> <em>stay open?</em></h1>
+      <p class="description">Explore recorded closure times for NYC 311 heat and hot-water complaints. Ask a question or filter by borough and date.</p>
+    </section>
+    <section class="search-panel" aria-label="Question and filters">
+      <form id="question-form">
+        <label for="question">Ask about the data</label>
+        <div class="input-row"><input id="question" name="question" maxlength="420" required placeholder="How many Bronx complaints were still open after 7 days in January?"><button id="ask" type="submit">Ask <span aria-hidden="true">↗</span></button></div>
+        <div id="examples" class="examples" aria-label="Example questions"></div>
+        <label id="model-row" hidden><input id="model" type="checkbox"> Interpret questions with local AI</label>
+      </form>
+      <form id="filter-form" aria-label="Filter the complaint cohort">
+        <div class="field"><label for="borough">Borough</label><select id="borough"><option value="all">All NYC</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select></div>
+        <div class="field"><label for="start-date">From</label><input id="start-date" type="date" value="2025-12-01" min="2025-12-01" max="2026-02-28" required></div>
+        <div class="field"><label for="end-date">Through</label><input id="end-date" type="date" value="2026-02-28" min="2025-12-01" max="2026-02-28" required></div>
+        <button class="secondary" type="submit">Apply filters</button>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite">Loading the winter snapshot…</p>
+    </section>
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="section-head"><div><p id="period" class="eyebrow"></p><h2 id="results-title">All NYC</h2></div><span id="mode" class="mode"></span></div>
+      <p id="answer" class="answer" aria-live="polite"></p>
+      <div id="cards" class="cards"></div>
+      <div class="analysis">
+        <section class="panel" aria-labelledby="curve-title"><h3 id="curve-title">Closed by day</h3><p>Share of complaints with a recorded closure by each checkpoint.</p><div id="curve" class="curve"></div></section>
+        <section class="panel" aria-labelledby="borough-title"><h3 id="borough-title">Across boroughs</h3><p>Same dates, all five boroughs.</p><div id="comparison"></div></section>
+      </div>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <div><p class="eyebrow">READING THE NUMBERS</p><h2 id="method-title">What “closed” means</h2></div>
+      <div><p>Closure is a date recorded by the city agency. It does not show whether heat was restored. Each request gets the same 30-day follow-up. The median includes requests closed within those 30 days. Day-seven rates include all requests in the selected cohort.</p><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data source ↗</a></div>
+    </section>
+  </main>
+  <footer><span>Independent portfolio project · Public aggregate data</span><a href="https://github.com/manas-z/nyc-heat-311#methodology">Data and methodology ↗</a></footer>
+</body>
+</html>
