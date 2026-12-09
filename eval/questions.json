@@ -408,5 +408,35 @@
     "id": "electric",
     "question": "How many requests about electrical outages were filed in Queens?",
     "expected": null
+  },
+  {
+    "id": "max-city",
+    "question": "longest time it took to close a complaint",
+    "expected": {
+      "borough": "all",
+      "metric": "max",
+      "start": "2025-12-01",
+      "end": "2026-02-28"
+    }
+  },
+  {
+    "id": "max-filter",
+    "question": "What was the maximum closure time in Queens in February?",
+    "expected": {
+      "borough": "Queens",
+      "metric": "max",
+      "start": "2026-02-01",
+      "end": "2026-02-28"
+    }
+  },
+  {
+    "id": "max-start-end",
+    "question": "How long did the slowest heat complaint take to close in Manhattan between 2025-12-15 and 2026-01-31?",
+    "expected": {
+      "borough": "Manhattan",
+      "metric": "max",
+      "start": "2025-12-15",
+      "end": "2026-01-31"
+    }
   }
 ]

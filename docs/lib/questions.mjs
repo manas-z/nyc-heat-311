@@ -8,8 +8,12 @@ const months = [
 const unrelated = /\b(?:rats?|rodents?|trash|noise|potholes?|mold|electrical outages?|power outages?|water leaks?|hotline|phone numbers?|addresses?|landlord names?|resolved|repaired|fixed|neighborhoods?|zip codes?|tomorrow|prediction|predict|forecast|weather|temperature|first response|open now|currently open|still open today|did you|delete|ignore|execute|arbitrary|per building)\b/i;
 const areaPattern = /\b(?:bronx|brooklyn|manhattan|queens|staten island)\b/gi;
 const otherMonths = /\b(?:mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?)\b/i;
-export const unsupportedMessage = "Try a question about heat complaint volume, time to recorded closure, or the share still open at day 7, within Dec 2025–Feb 2026.";
+export const unsupportedMessage = "Try a question about heat complaint volume, median or longest recorded closure, or the share still open at day 7, within Dec 2025–Feb 2026.";
 export const outsideTopic = text => unrelated.test(text);
+export function asksLongestClosure(text) {
+  if (/\b(?:median|typical|average|mean|compare|which borough|across boroughs|still open|remains open)\b/i.test(text)) return false;
+  return /\b(?:longest|maximum|max|slowest)\b.*\b(?:clos(?:e|ed|ure|ing)|complaint\s+took)\b|\b(?:closure|closing)\s+time\b.*\b(?:longest|maximum|max|slowest)\b/i.test(text);
+}
 
 export function namedBoroughs(text) {
   const names = [...new Set([...text.matchAll(areaPattern)].map(match => match[0].toLowerCase()))];
@@ -46,7 +50,7 @@ export function parseQuestion(question) {
   const overview = /\b(?:summarize|summary|overview|show me|report on)\b/i.test(text) && /\b(?:heat|hot water|complaints?)\b/i.test(text);
   if (borough === "all" && !/\b(?:heat|hot water|complaints?|requests?|close|closure|closed|boroughs?|citywide)\b/i.test(text)) return null;
   if (/\b(?:average|mean|percentile|day 30|after 30|after two weeks)\b/i.test(text) || (open7 && !hasSeven)) return null;
-  const metric = comparison && borough === "all" ? "compare" : open7 && hasSeven ? "open7" : time ? "median" : volume ? "volume" : overview ? "overview" : null;
+  const metric = asksLongestClosure(text) ? "max" : comparison && borough === "all" ? "compare" : open7 && hasSeven ? "open7" : time ? "median" : volume ? "volume" : overview ? "overview" : null;
   if (!metric) return null;
   return validateIntent({ ...range, borough, metric });
 }

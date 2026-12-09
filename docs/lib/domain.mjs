@@ -2,7 +2,7 @@ export const START = "2025-12-01";
 export const END = "2026-02-28";
 export const BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island", "Unspecified"];
 export const CHECKPOINTS = [1, 3, 7, 14, 30];
-export const METRICS = ["overview", "median", "open7", "volume", "compare"];
+export const METRICS = ["overview", "median", "max", "open7", "volume", "compare"];
 export const DAY_MS = 86400000;
 export const dateIndex = value => (Date.parse(value + "T00:00:00Z") - Date.parse(START + "T00:00:00Z")) / DAY_MS;
 export const isoDate = offset => new Date(Date.parse(START + "T00:00:00Z") + offset * DAY_MS).toISOString().slice(0, 10);

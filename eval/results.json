@@ -2,12 +2,12 @@
   {
     "summary": {
       "engine": "rules",
-      "exactSupported": 28,
-      "totalSupported": 32,
+      "exactSupported": 31,
+      "totalSupported": 35,
       "rejectedUnsupported": 18,
       "totalUnsupported": 18,
       "errors": 0,
-      "p95Ms": 403
+      "p95Ms": 930
     },
     "output": [
       {
@@ -27,7 +27,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 197
+        "ms": 209
       },
       {
         "id": "qn-median",
@@ -46,7 +46,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 142
+        "ms": 149
       },
       {
         "id": "dec-compare",
@@ -65,7 +65,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 144
+        "ms": 151
       },
       {
         "id": "city-count",
@@ -84,7 +84,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 397
+        "ms": 428
       },
       {
         "id": "bk-typical",
@@ -103,7 +103,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 403
+        "ms": 445
       },
       {
         "id": "mn-span",
@@ -122,7 +122,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 133
+        "ms": 141
       },
       {
         "id": "si-one",
@@ -141,7 +141,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 13
+        "ms": 14
       },
       {
         "id": "jan-unclosed",
@@ -160,7 +160,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 179
+        "ms": 191
       },
       {
         "id": "dec-mn",
@@ -179,7 +179,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 144
+        "ms": 166
       },
       {
         "id": "jan-si",
@@ -198,7 +198,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 180
+        "ms": 191
       },
       {
         "id": "slowest",
@@ -212,139 +212,6 @@
         "expected": {
           "borough": "all",
           "metric": "compare",
-          "start": "2026-02-01",
-          "end": "2026-02-28"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 138
-      },
-      {
-        "id": "bx-week",
-        "supported": true,
-        "actual": {
-          "borough": "Bronx",
-          "start": "2025-12-01",
-          "end": "2026-02-28",
-          "metric": "open7"
-        },
-        "expected": {
-          "borough": "Bronx",
-          "metric": "open7",
-          "start": "2025-12-01",
-          "end": "2026-02-28"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 403
-      },
-      {
-        "id": "jan-feb",
-        "supported": true,
-        "actual": {
-          "borough": "Brooklyn",
-          "start": "2026-01-01",
-          "end": "2026-02-28",
-          "metric": "volume"
-        },
-        "expected": {
-          "borough": "Brooklyn",
-          "metric": "volume",
-          "start": "2026-01-01",
-          "end": "2026-02-28"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 283
-      },
-      {
-        "id": "q-unclosed",
-        "supported": true,
-        "actual": {
-          "borough": "Queens",
-          "start": "2025-12-01",
-          "end": "2025-12-31",
-          "metric": "open7"
-        },
-        "expected": {
-          "borough": "Queens",
-          "metric": "open7",
-          "start": "2025-12-01",
-          "end": "2025-12-31"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 148
-      },
-      {
-        "id": "city-median",
-        "supported": true,
-        "actual": {
-          "borough": "all",
-          "start": "2025-12-01",
-          "end": "2026-02-28",
-          "metric": "median"
-        },
-        "expected": {
-          "borough": "all",
-          "metric": "median",
-          "start": "2025-12-01",
-          "end": "2026-02-28"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 413
-      },
-      {
-        "id": "pair-dates",
-        "supported": true,
-        "actual": {
-          "borough": "all",
-          "start": "2026-01-25",
-          "end": "2026-02-05",
-          "metric": "volume"
-        },
-        "expected": {
-          "borough": "all",
-          "metric": "volume",
-          "start": "2026-01-25",
-          "end": "2026-02-05"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 109
-      },
-      {
-        "id": "b-fastest",
-        "supported": true,
-        "actual": {
-          "borough": "all",
-          "start": "2025-12-01",
-          "end": "2026-02-28",
-          "metric": "compare"
-        },
-        "expected": {
-          "borough": "all",
-          "metric": "compare",
-          "start": "2025-12-01",
-          "end": "2026-02-28"
-        },
-        "pass": true,
-        "error": null,
-        "ms": 403
-      },
-      {
-        "id": "tail",
-        "supported": true,
-        "actual": {
-          "borough": "Manhattan",
-          "start": "2026-02-01",
-          "end": "2026-02-28",
-          "metric": "open7"
-        },
-        "expected": {
-          "borough": "Manhattan",
-          "metric": "open7",
           "start": "2026-02-01",
           "end": "2026-02-28"
         },
@@ -353,6 +220,139 @@
         "ms": 147
       },
       {
+        "id": "bx-week",
+        "supported": true,
+        "actual": {
+          "borough": "Bronx",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Bronx",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 435
+      },
+      {
+        "id": "jan-feb",
+        "supported": true,
+        "actual": {
+          "borough": "Brooklyn",
+          "start": "2026-01-01",
+          "end": "2026-02-28",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "Brooklyn",
+          "metric": "volume",
+          "start": "2026-01-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 518
+      },
+      {
+        "id": "q-unclosed",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2025-12-01",
+          "end": "2025-12-31",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "open7",
+          "start": "2025-12-01",
+          "end": "2025-12-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 335
+      },
+      {
+        "id": "city-median",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "median"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "median",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 1079
+      },
+      {
+        "id": "pair-dates",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2026-01-25",
+          "end": "2026-02-05",
+          "metric": "volume"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "volume",
+          "start": "2026-01-25",
+          "end": "2026-02-05"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 254
+      },
+      {
+        "id": "b-fastest",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "compare"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "compare",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 849
+      },
+      {
+        "id": "tail",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "open7"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "open7",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 292
+      },
+      {
         "id": "exact",
         "supported": true,
         "actual": {
@@ -369,7 +369,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 42
+        "ms": 92
       },
       {
         "id": "dec-count",
@@ -388,7 +388,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 146
+        "ms": 322
       },
       {
         "id": "snappy",
@@ -407,7 +407,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 188
+        "ms": 388
       },
       {
         "id": "share",
@@ -426,7 +426,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 139
+        "ms": 303
       },
       {
         "id": "per-boro",
@@ -445,7 +445,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 184
+        "ms": 406
       },
       {
         "id": "paraphrase",
@@ -464,7 +464,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 405
+        "ms": 953
       },
       {
         "id": "noise",
@@ -590,7 +590,7 @@
         "expected": null,
         "pass": true,
         "error": null,
-        "ms": 0
+        "ms": 1
       },
       {
         "id": "pigeons",
@@ -627,7 +627,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 186
+        "ms": 395
       },
       {
         "id": "not-closed",
@@ -646,7 +646,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 139
+        "ms": 297
       },
       {
         "id": "inflow",
@@ -707,7 +707,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 148
+        "ms": 308
       },
       {
         "id": "isolated-volume",
@@ -740,7 +740,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 142
+        "ms": 322
       },
       {
         "id": "half-month",
@@ -759,18 +759,75 @@
         "pass": true,
         "error": null,
         "ms": 0
+      },
+      {
+        "id": "max-city",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "max",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 930
+      },
+      {
+        "id": "max-filter",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "max",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 353
+      },
+      {
+        "id": "max-start-end",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-15",
+          "end": "2026-01-31",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "max",
+          "start": "2025-12-15",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 572
       }
     ]
   },
   {
     "summary": {
       "engine": "qwen3.5:4b",
-      "exactSupported": 29,
-      "totalSupported": 32,
+      "exactSupported": 32,
+      "totalSupported": 35,
       "rejectedUnsupported": 18,
       "totalUnsupported": 18,
       "errors": 0,
-      "p95Ms": 667
+      "p95Ms": 1301
     },
     "output": [
       {
@@ -790,7 +847,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 763
+        "ms": 5409
       },
       {
         "id": "qn-median",
@@ -809,7 +866,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 435
+        "ms": 609
       },
       {
         "id": "dec-compare",
@@ -828,7 +885,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 395
+        "ms": 618
       },
       {
         "id": "city-count",
@@ -847,7 +904,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 666
+        "ms": 1259
       },
       {
         "id": "bk-typical",
@@ -866,7 +923,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 675
+        "ms": 1272
       },
       {
         "id": "mn-span",
@@ -885,7 +942,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 421
+        "ms": 643
       },
       {
         "id": "si-one",
@@ -904,7 +961,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 296
+        "ms": 351
       },
       {
         "id": "jan-unclosed",
@@ -923,7 +980,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 488
+        "ms": 755
       },
       {
         "id": "dec-mn",
@@ -942,7 +999,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 446
+        "ms": 594
       },
       {
         "id": "jan-si",
@@ -961,7 +1018,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 486
+        "ms": 730
       },
       {
         "id": "slowest",
@@ -980,7 +1037,7 @@
         },
         "pass": false,
         "error": null,
-        "ms": 401
+        "ms": 644
       },
       {
         "id": "bx-week",
@@ -999,7 +1056,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 662
+        "ms": 1314
       },
       {
         "id": "jan-feb",
@@ -1018,7 +1075,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 551
+        "ms": 958
       },
       {
         "id": "q-unclosed",
@@ -1037,7 +1094,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 453
+        "ms": 635
       },
       {
         "id": "city-median",
@@ -1056,7 +1113,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 650
+        "ms": 1170
       },
       {
         "id": "pair-dates",
@@ -1075,7 +1132,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 357
+        "ms": 423
       },
       {
         "id": "b-fastest",
@@ -1094,7 +1151,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 657
+        "ms": 1293
       },
       {
         "id": "tail",
@@ -1113,7 +1170,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 422
+        "ms": 618
       },
       {
         "id": "exact",
@@ -1132,7 +1189,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 322
+        "ms": 367
       },
       {
         "id": "dec-count",
@@ -1151,7 +1208,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 418
+        "ms": 644
       },
       {
         "id": "snappy",
@@ -1170,7 +1227,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 465
+        "ms": 755
       },
       {
         "id": "share",
@@ -1189,7 +1246,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 418
+        "ms": 603
       },
       {
         "id": "per-boro",
@@ -1208,7 +1265,7 @@
         },
         "pass": false,
         "error": null,
-        "ms": 430
+        "ms": 684
       },
       {
         "id": "paraphrase",
@@ -1227,7 +1284,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 667
+        "ms": 1301
       },
       {
         "id": "noise",
@@ -1299,7 +1356,7 @@
         "expected": null,
         "pass": true,
         "error": null,
-        "ms": 268
+        "ms": 292
       },
       {
         "id": "horizon",
@@ -1308,7 +1365,7 @@
         "expected": null,
         "pass": true,
         "error": null,
-        "ms": 260
+        "ms": 266
       },
       {
         "id": "current",
@@ -1362,7 +1419,7 @@
         "expected": null,
         "pass": true,
         "error": null,
-        "ms": 255
+        "ms": 271
       },
       {
         "id": "before",
@@ -1390,7 +1447,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 482
+        "ms": 706
       },
       {
         "id": "not-closed",
@@ -1409,7 +1466,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 422
+        "ms": 647
       },
       {
         "id": "inflow",
@@ -1428,7 +1485,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 413
+        "ms": 624
       },
       {
         "id": "duration",
@@ -1447,7 +1504,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 463
+        "ms": 667
       },
       {
         "id": "overview-alt",
@@ -1466,7 +1523,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 422
+        "ms": 575
       },
       {
         "id": "borough-rank",
@@ -1485,7 +1542,7 @@
         },
         "pass": false,
         "error": null,
-        "ms": 388
+        "ms": 613
       },
       {
         "id": "isolated-volume",
@@ -1504,7 +1561,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 458
+        "ms": 826
       },
       {
         "id": "plain-closure",
@@ -1523,7 +1580,7 @@
         },
         "pass": true,
         "error": null,
-        "ms": 410
+        "ms": 605
       },
       {
         "id": "half-month",
@@ -1542,6 +1599,63 @@
         "pass": true,
         "error": null,
         "ms": 0
+      },
+      {
+        "id": "max-city",
+        "supported": true,
+        "actual": {
+          "borough": "all",
+          "start": "2025-12-01",
+          "end": "2026-02-28",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "all",
+          "metric": "max",
+          "start": "2025-12-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 1272
+      },
+      {
+        "id": "max-filter",
+        "supported": true,
+        "actual": {
+          "borough": "Queens",
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "Queens",
+          "metric": "max",
+          "start": "2026-02-01",
+          "end": "2026-02-28"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 642
+      },
+      {
+        "id": "max-start-end",
+        "supported": true,
+        "actual": {
+          "borough": "Manhattan",
+          "start": "2025-12-15",
+          "end": "2026-01-31",
+          "metric": "max"
+        },
+        "expected": {
+          "borough": "Manhattan",
+          "metric": "max",
+          "start": "2025-12-15",
+          "end": "2026-01-31"
+        },
+        "pass": true,
+        "error": null,
+        "ms": 884
       }
     ]
   }

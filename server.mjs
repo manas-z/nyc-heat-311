@@ -10,7 +10,7 @@ import { openDatabase } from "./lib/sql.mjs";
 const staticFiles = new Map([
   ["/", "index.html"], ["/index.html", "index.html"], ["/app.mjs", "app.mjs"], ["/style.css", "style.css"],
   ["/favicon.svg", "favicon.svg"], ["/snapshot.json", "snapshot.json"],
-  ...["domain.mjs", "questions.mjs", "browser-stats.mjs"].map(file => ["/lib/" + file, "lib/" + file]),
+  ...["domain.mjs", "questions.mjs", "browser-stats.mjs", "answers.mjs"].map(file => ["/lib/" + file, "lib/" + file]),
 ]);
 const mime = { html: "text/html", mjs: "text/javascript", css: "text/css", svg: "image/svg+xml", json: "application/json" };
 

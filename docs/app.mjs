@@ -1,6 +1,7 @@
 import { BOROUGHS, CHECKPOINTS, defaultIntent, validateIntent } from "./lib/domain.mjs";
 import { parseQuestion, unsupportedMessage } from "./lib/questions.mjs";
 import { browserStats } from "./lib/browser-stats.mjs";
+import { answerText, count, duration, hours, pct } from "./lib/answers.mjs";
 
 const $ = id => document.getElementById(id);
 function node(tag, text, cls) {
@@ -9,14 +10,10 @@ function node(tag, text, cls) {
   if (cls) el.className = cls;
   return el;
 }
-const thousands = new Intl.NumberFormat("en-US");
-const count = value => thousands.format(value);
-const pct = (n, denominator) => denominator ? (100 * n / denominator).toFixed(1) + "%" : "—";
-const hours = minutes => minutes === null ? "—" : (minutes / 60).toFixed(1) + " hrs";
 const dates = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 const displayDate = value => dates.format(new Date(value));
 const modes = { browser: "BROWSER SNAPSHOT", "browser-rules": "QUESTION PARSER · BROWSER", sqlite: "SQLITE", "rules-sqlite": "QUESTION PARSER · SQLITE", "ollama-sqlite": "LOCAL AI · SQLITE" };
-const zero = { requests: 0, closed: [0, 0, 0, 0, 0], medianMinutes: null };
+const zero = { requests: 0, closed: [0, 0, 0, 0, 0], medianMinutes: null, maxMinutes: null };
 
 function card(label, number, detail, active) {
   const el = node("article", undefined, "card" + (active ? " accent" : ""));
@@ -62,7 +59,7 @@ function drawTable(stats, active) {
   $("comparison").replaceChildren(wrap);
 }
 
-function render({ intent, stats, mode, message }) {
+function render({ intent, stats, mode, message }, fromQuestion = false) {
   $("results").hidden = false;
   $("period").textContent = displayDate(intent.start) + " – " + displayDate(intent.end);
   const title = intent.borough === "all" ? "All NYC" : intent.borough;
@@ -74,17 +71,17 @@ function render({ intent, stats, mode, message }) {
   $("feedback").textContent = message ?? "";
   const selected = stats.find(item => item.boroughIndex === (intent.borough === "all" ? -1 : BOROUGHS.indexOf(intent.borough))) ?? zero;
   const open = selected.requests - selected.closed[2];
-  const summary = selected.requests ? {
-    overview: count(selected.closed.at(-1)) + " of " + count(selected.requests) + " requests had a recorded closure within 30 days.",
-    volume: count(selected.requests) + " requests were opened in this borough and date selection.",
-    median: selected.medianMinutes === null ? "No closures were recorded within 30 days." : "Median recorded closure time was " + hours(selected.medianMinutes) + " among " + count(selected.closed.at(-1)) + " requests closed within 30 days.",
-    open7: count(open) + " of " + count(selected.requests) + " requests (" + pct(open, selected.requests) + ") had no recorded closure by day seven.",
-    compare: "Use the borough table to compare complaint volume, median recorded closure time, and the share open at day seven.",
-  }[intent.metric] : "There are no matching requests for these filters.";
-  $("answer").textContent = summary;
+  const summary = answerText(intent, stats, selected);
+  $("quick-answer").hidden = !fromQuestion;
+  $("quick-answer").textContent = fromQuestion ? summary : "";
+  $("answer").hidden = fromQuestion;
+  $("answer").textContent = fromQuestion ? "" : summary;
+  $("answer").classList.toggle("direct", intent.metric === "max" || intent.metric === "compare");
   $("cards").replaceChildren(
     card("Requests", count(selected.requests), "Opened in selected dates", intent.metric === "volume"),
-    card("Median time to recorded closure", hours(selected.medianMinutes), "Among closures within 30 days", intent.metric === "median"),
+    intent.metric === "max"
+      ? card("Longest recorded closure", selected.maxMinutes === null ? "—" : duration(selected.maxMinutes), "Among requests with a recorded closure", true)
+      : card("Median time to recorded closure", hours(selected.medianMinutes), "Among closures within 30 days", intent.metric === "median"),
     card("Still open at day 7", pct(open, selected.requests), count(open) + " requests", intent.metric === "open7" || intent.metric === "overview"),
   );
   drawCurve(selected);
@@ -112,13 +109,15 @@ async function main() {
     if (!response.ok) throw Error("Could not retrieve SQLite results.");
     return response.json();
   }
-  async function update(work, pending) {
+  async function update(work, pending, fromQuestion = false) {
     const current = ++revision;
     ask.disabled = true;
     $("feedback").textContent = pending;
+    $("quick-answer").hidden = true;
+    $("quick-answer").textContent = "";
     try {
       const result = await work();
-      if (current === revision) render(result);
+      if (current === revision) render(result, fromQuestion);
     } catch (error) {
       if (current === revision) $("feedback").textContent = error.message;
     } finally {
@@ -155,11 +154,12 @@ async function main() {
       const intent = parseQuestion(question);
       if (!intent) throw Error(unsupportedMessage);
       return getStats(intent, "browser-rules");
-    }, useModel ? "Interpreting the question with local AI…" : "Calculating your answer…");
+    }, useModel ? "Interpreting the question with local AI…" : "Calculating your answer…", true);
   });
   for (const [label, text] of [
     ["Bronx after 7 days", "How many heat complaints in the Bronx were still open after 7 days in January?"],
     ["Typical closure time", "What was the median time to closure in Queens in February?"],
+    ["Longest time to close", "What was the longest time it took to close a complaint?"],
     ["Compare boroughs", "Compare heat complaints across all boroughs in December."],
   ]) {
     const button = node("button", label);

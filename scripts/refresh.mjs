@@ -5,7 +5,6 @@ import { BOROUGHS, DAY_MS, END, START, dateIndex, isoDate } from "../docs/lib/do
 const ENDPOINT = "https://data.cityofnewyork.us/resource/erm2-nwe9.json";
 const COHORT = "agency='HPD' AND upper(complaint_type)='HEAT/HOT WATER'";
 const LIMIT = 15000;
-const MINUTES_30D = 30 * 1440;
 const timezone = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
@@ -74,7 +73,7 @@ export function normalizeRow(row) {
   const minutes = closed === null ? -1 : Math.ceil((closed - created) / 60000);
   let borough = BOROUGHS.findIndex(label => label.toUpperCase() === row.borough?.toUpperCase());
   if (borough === -1) borough = BOROUGHS.length - 1;
-  return [day, borough, minutes > MINUTES_30D ? -1 : minutes];
+  return [day, borough, minutes];
 }
 
 async function main() {
@@ -103,7 +102,7 @@ async function main() {
   const compact = JSON.stringify(rows);
   const snapshot = {
     metadata: { start: START, end: END, sourceCount: count, excludedInvalid: invalid, total: count - invalid,
-      extractedAt: new Date().toISOString(), sha256Rows: createHash("sha256").update(compact).digest("hex"),
+      extractedAt: new Date().toISOString(), schemaVersion: 2, sha256Rows: createHash("sha256").update(compact).digest("hex"),
       format: ["dayOffsetFromStart", "boroughIndex", "closureMinutesOrMinusOne", "requestCount"] },
     rows,
   };

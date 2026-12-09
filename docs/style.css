@@ -44,11 +44,14 @@ button:hover{background:#294a65}
 .secondary:hover{background:var(--pale)}
 .feedback{color:var(--muted);font-size:13px;margin:7px 0 0}
 .feedback:empty{display:none}
+.quick-answer{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--warm);font-weight:650}
 .results{padding:33px 0 30px;scroll-margin-top:20px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px}
 .mode{font:700 10px var(--mono);letter-spacing:.03em;background:var(--pale);color:var(--blue);padding:5px 8px;border-radius:4px;white-space:nowrap}
 .answer{font-size:16px;margin:11px 0 15px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.answer.direct{background:var(--surface);border-left:4px solid var(--accent);padding:11px 13px;font-weight:650}
+.card strong{overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 15px}
 .card.accent{background:var(--warm);border-color:#e7bdab}
 .card strong{font:500 clamp(27px,4.35vw,48px)/1.2 var(--serif);letter-spacing:-.035em;display:block}

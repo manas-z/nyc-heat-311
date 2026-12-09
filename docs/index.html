@@ -26,6 +26,7 @@
         <div class="input-row"><input id="question" name="question" maxlength="420" required placeholder="How many Bronx complaints were still open after 7 days in January?"><button id="ask" type="submit">Ask <span aria-hidden="true">↗</span></button></div>
         <div id="examples" class="examples" aria-label="Example questions"></div>
         <label id="model-row" hidden><input id="model" type="checkbox"> Interpret questions with local AI</label>
+        <p id="quick-answer" class="quick-answer" aria-live="polite" hidden></p>
       </form>
       <form id="filter-form" aria-label="Filter the complaint cohort">
         <div class="field"><label for="borough">Borough</label><select id="borough"><option value="all">All NYC</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select></div>
@@ -46,7 +47,7 @@
     </section>
     <section id="method" class="method" aria-labelledby="method-title">
       <div><p class="eyebrow">READING THE NUMBERS</p><h2 id="method-title">What “closed” means</h2></div>
-      <div><p>Closure is a date recorded by the city agency. It does not show whether heat was restored. Each request gets the same 30-day follow-up. The median includes requests closed within those 30 days. Day-seven rates include all requests in the selected cohort.</p><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data source ↗</a></div>
+      <div><p>Closure is a date recorded by the city agency. It does not show whether heat was restored. The median includes requests closed within 30 days, and day-seven rates include the whole cohort. The longest closure uses all recorded closures in the snapshot, including those after 30 days.</p><a href="https://data.cityofnewyork.us/d/erm2-nwe9">NYC Open Data source ↗</a></div>
     </section>
   </main>
   <footer><span>Independent portfolio project · Public aggregate data</span><a href="https://github.com/manas-z/nyc-heat-311#methodology">Data and methodology ↗</a></footer>

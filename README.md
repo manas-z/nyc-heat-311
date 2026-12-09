@@ -6,6 +6,8 @@ If you file a complaint about a cold apartment, it’s natural to wonder how lon
 
 Try **“How many heat complaints in the Bronx were still open after 7 days in January?”** The result is **1,301 of 27,176 requests (4.8%)** with no recorded closure by day seven. The app shows the borough and dates it used so you can check the answer. There’s also a filter form if you just want to explore the numbers.
 
+Ask **“What was the longest time it took to close a complaint?”** and the answer appears directly below the question: **156 days, 1 hour, 21 minutes**, for a Manhattan request in the winter cohort.
+
 ![NYC Heat 311 showing the winter cohort, date filters, and closure metrics](docs/media/dashboard.png)
 
 ## What the data showed
@@ -35,13 +37,13 @@ The hosted demo runs a rule-based question parser and a browser calculation agai
 <!-- EVAL_START -->
 | Question interpreter | Exact matches on supported questions | Unsupported questions rejected | p95 with SQL |
 | --- | ---: | ---: | ---: |
-| rules | 28/32 | 18/18 | 403 ms |
-| qwen3.5:4b | 29/32 | 18/18 | 667 ms |
+| rules | 31/35 | 18/18 | 930 ms |
+| qwen3.5:4b | 32/35 | 18/18 | 1301 ms |
 
-The rules missed four conversational phrasings. The local model handled those phrasings but sometimes selected the wrong metric for a borough comparison. The selected filters and borough table make those differences visible.
+The rules missed four conversational phrasings. The local model handled those phrasings but sometimes selected the wrong metric for a borough comparison. Both modes passed all three longest-closure questions.
 <!-- EVAL_END -->
 
-The benchmark uses 50 authored questions: 32 supported (including conversational paraphrases) and 18 unsupported. A supported question passes if **borough, start date, end date, and metric all match the label**. An unsupported question passes if the app rejects it. These are regression results for this project’s scope. They do not measure general question answering.
+The benchmark uses 53 authored questions: 35 supported (including conversational paraphrases) and 18 unsupported. A supported question passes if **borough, start date, end date, and metric all match the label**. An unsupported question passes if the app rejects it. These are regression results for this project’s scope. They do not measure general question answering.
 
 The automated tests check the data checksum, day-seven boundaries, weighted medians, DST conversion, browser/SQLite parity, and HTTP behavior. The baseline and local model were also exercised through the interface. [Test suite](test/project.test.mjs)
 
@@ -89,7 +91,7 @@ Benchmarks write to `.local/results.json`. Add `--publish` to update the checked
 
 - **Source and scope.** [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/d/erm2-nwe9), filtered to HPD and `HEAT/HOT WATER`. The checked-in snapshot was retrieved on December 9, 2026. The date filters select when complaints were opened.
 - **Closure.** `closed_date` is the agency-recorded closure date. It does not establish when heat came back on or whether the issue was fixed.
-- **Follow-up.** Every request gets 30 days of follow-up. The median uses requests with a recorded closure within that window. Day-seven and other checkpoint percentages use all requests in the cohort, including requests with no recorded closure by the checkpoint.
+- **Follow-up.** The median uses requests with a recorded closure within 30 days. Day-seven and other checkpoint percentages use all requests in the cohort, including requests with no recorded closure by the checkpoint. The longest closure includes recorded closures after 30 days, as of the snapshot date, and omits requests without a closure date. Durations are rounded up to the next minute.
 - **Refresh.** `npm run data` fetches the same winter cohort, checks the API count against unique IDs, handles NYC timestamps and DST, excludes invalid intervals, and atomically replaces the snapshot. The published data stores only counts grouped by opening day, borough, and rounded closure minutes. It excludes addresses, coordinates, and service-request IDs. NYC Open Data can revise old records, so a refresh can change the results.
 
 Independent portfolio project using public NYC Open Data.
